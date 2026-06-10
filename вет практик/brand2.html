@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О бренде — Blitz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #2c2c2c;
+      background: #f3ede4;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: #f3ede4;
+      border-bottom: 1px solid #e0d9cc;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .top-bar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .top-bar-logo {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      background: #b22222;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .top-bar-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .top-bar-nav a {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #b22222;
+      transition: opacity .3s;
+      white-space: nowrap;
+    }
+    .top-bar-nav a:hover { opacity: 0.7; }
+    .top-bar-nav .account-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #b22222;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      padding: 16px 0;
+      font-size: 13px;
+      color: #999;
+    }
+    .breadcrumb a { color: #999; transition: color .3s; }
+    .breadcrumb a:hover { color: #b22222; }
+    .breadcrumb span { margin: 0 8px; color: #ccc; }
+    .breadcrumb .current { color: #b22222; }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #2c2c2c;
+      margin-bottom: 32px;
+    }
+
+    /* ===== PRODUCT CAROUSEL ===== */
+    .carousel-section {
+      padding: 60px 0;
+    }
+    .carousel-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .carousel-title {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #2c2c2c;
+    }
+    .carousel-subtitle {
+      font-size: 28px;
+      font-weight: 800;
+      color: #c5d8a8;
+      text-transform: uppercase;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .product-card {
+      width: 260px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      transition: box-shadow .3s;
+    }
+    .product-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .product-card .heart-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all .3s;
+    }
+    .product-card .heart-btn:hover {
+      border-color: #b22222;
+      color: #b22222;
+    }
+
+    .product-card-img {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .product-card-img .bag {
+      width: 120px;
+      height: 180px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+    }
+    .bag-green { background: linear-gradient(180deg, #5a7a3a 0%, #3a5a2a 40%, #6a4a2a 100%); }
+    .bag-purple { background: linear-gradient(180deg, #6a4a8a 0%, #4a2a6a 40%, #5a3a4a 100%); }
+    .bag-red { background: linear-gradient(180deg, #8a3a3a 0%, #6a2a2a 40%, #4a2a2a 100%); }
+
+    .bag .bag-label {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .bag .bag-sub {
+      font-size: 9px;
+      opacity: 0.8;
+      text-transform: uppercase;
+    }
+    .bag .bag-weight {
+      position: absolute;
+      bottom: 12px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .bag .bag-animal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 50px;
+      opacity: 0.3;
+    }
+
+    .product-card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #2c2c2c;
+      line-height: 1.5;
+      min-height: 36px;
+    }
+
+    /* Carousel Arrows */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: #666;
+      z-index: 10;
+      transition: all .3s;
+    }
+    .carousel-arrow:hover {
+      background: #f3ede4;
+      border-color: #b22222;
+      color: #b22222;
+    }
+    .carousel-arrow.left { left: -20px; }
+    .carousel-arrow.right { right: -20px; }
+
+    .btn-catalog-center {
+      display: block;
+      width: 200px;
+      margin: 32px auto 0;
+      padding: 14px 28px;
+      background: #2c2c2c;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      transition: background .3s;
+    }
+    .btn-catalog-center:hover { background: #444; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: #c5d8a8;
+      padding: 50px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='50' x2='100' y2='50' stroke='rgba(255,255,255,0.15)' stroke-width='1'/%3E%3Cline x1='50' y1='0' x2='50' y2='100' stroke='rgba(255,255,255,0.15)' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='2' fill='rgba(255,255,255,0.3)'/%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+    }
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2c2c2c;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .cta-text span {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: none;
+      margin-top: 4px;
+    }
+    .btn-question {
+      background: #2c2c2c;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      transition: background .3s;
+    }
+    .btn-question:hover { background: #444; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 40px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+    .footer-col h3 {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+      transition: color .3s;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-requisites {
+      font-size: 11px;
+      color: #666;
+      line-height: 1.8;
+    }
+    .footer-requisites strong { color: #888; display: block; margin-bottom: 6px; }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copyright {
+      font-size: 11px;
+      color: #666;
+    }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      color: #888;
+      font-size: 14px;
+      transition: color .3s;
+    }
+    .footer-socials a:hover { color: #fff; }
+    .footer-logo-bottom {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      background: #b22222;
+      padding: 4px 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .footer-phone {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .footer-social-label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .top-bar-nav { display: none; }
+      .carousel-track { gap: 16px; }
+      .product-card { width: 220px; padding: 16px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-inner { flex-direction: column; text-align: center; gap: 20px; }
+      .carousel-track { overflow-x: auto; padding-bottom: 16px; }
+      .product-card { min-width: 220px; }
+      .carousel-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== TOP BAR ========== -->
+<header class="top-bar">
+  <div class="container">
+    <a href="#" class="top-bar-logo">Blitz</a>
+    <nav class="top-bar-nav">
+      <a href="#">Каталог </a>
+      <a href="#">Ветеринарная линейка</a>
+      <a href="#">Где купить</a>
+      <a href="#">Сотрудничество ▾</a>
+      <a href="#">О бренде</a>
+      <a href="#">Контакты</a>
+      <a href="#">Важно знать ▾</a>
+      <a href="#" class="account-link">👤 Личный кабинет</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== BREADCRUMB ========== -->
+<div class="container">
+  <div class="breadcrumb">
+    <a href="#">Главная</a>
+    <span>›</span>
+    <span class="current">О бренде</span>
+  </div>
+</div>
+
+<!-- ========== CAROUSEL: ОПТОВЫМ ПОКУПАТЕЛЯМ ========== -->
+<section class="carousel-section">
+  <div class="container">
+    <div class="carousel-header">
+      <h2 class="carousel-title">Оптовым покупателям</h2>
+      <span class="carousel-subtitle">КАТАЛОГ</span>
+    </div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-arrow left">‹</div>
+      <div class="carousel-arrow right">›</div>
+
+      <div class="carousel-track">
+        <!-- Card 1 -->
+        <div class="product-card">
+          <button class="heart-btn">♡</button>
+          <div class="product-card-img">
+            <div class="bag bag-green">
+              <span class="bag-label">Blitz</span>
+              <span class="bag-sub">Sensitive</span>
+              <span class="bag-animal"></span>
+              <span class="bag-weight">15 кг</span>
+            </div>
+          </div>
+          <div class="product-card-title">Blitz Sensitive с ягнёнком и рисом сухой корм для взрослых собак всех пород</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card">
+          <button class="heart-btn">♡</button>
+          <div class="product-card-img">
+            <div class="bag bag-purple">
+              <span class="bag-label">Blitz</span>
+              <span class="bag-sub">Sensitive</span>
+              <span class="bag-animal"></span>
+              <span class="bag-weight">2 кг</span>
+            </div>
+          </div>
+          <div class="product-card-title">Blitz Sensitive с ягнёнком и рисом сухой корм для взрослых собак всех пород</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card">
+          <button class="heart-btn">♡</button>
+          <div class="product-card-img">
+            <div class="bag bag-red">
+              <span class="bag-label">Blitz</span>
+              <span class="bag-sub">Sensitive</span>
+              <span class="bag-animal">🐕</span>
+              <span class="bag-weight">15 кг</span>
+            </div>
+          </div>
+          <div class="product-card-title">Blitz Sensitive с индейкой и рисом сухой корм для взрослых собак всех пород</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card">
+          <button class="heart-btn">♡</button>
+          <div class="product-card-img">
+            <div class="bag bag-green">
+              <span class="bag-label">Blitz</span>
+              <span class="bag-sub">Sensitive</span>
+              <span class="bag-animal"></span>
+              <span class="bag-weight">2 кг</span>
+            </div>
+          </div>
+          <div class="product-card-title">Blitz Sensitive с индейкой и рисом сухой корм для взрослых собак всех пород</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" class="btn-catalog-center">В каталог ›</a>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        Появились вопросы?<br>
+        <span>Свяжитесь с нами</span>
+      </div>
+      <a href="#" class="btn-question">Задать вопрос</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-requisites">
+          <strong>Реквизиты</strong>
+          Общество с ограниченной ответственностью «Компания АКАНА»<br>
+          141031, Московская область, г. Мытищи, Остаховское шоссе,<br>
+          вл. 5, стр. 1, каб. 301<br>
+          ИНН 7716579518 ОГРН 117746027300
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Каталог</h3>
+        <a href="#">Питомникам</a>
+        <a href="#">Контакты</a>
+        <a href="#">Документация</a>
+      </div>
+      <div class="footer-col">
+        <h3>Где купить</h3>
+        <a href="#">О бренде</a>
+        <a href="#">Важно знать</a>
+        <a href="#">Ветеринарная линейка</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-phone">8-499-213-0646</div>
+        <div class="footer-social-label">Мы в соцсетях:</div>
+        <div class="footer-socials">
+          <a href="#">VK</a>
+          <a href="#">TG</a>
+        </div>
+        <div class="footer-logo-bottom" style="margin-top:16px;">Blitz</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">2024© Все права защищены</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

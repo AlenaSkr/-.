@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О бренде — Blitz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #2c2c2c;
+      background: #f3ede4;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: #fff;
+      border-bottom: 1px solid #e0d9cc;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .top-bar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .top-bar-logo {
+      font-size: 22px;
+      font-weight: 900;
+      color: #b22222;
+      letter-spacing: 1px;
+    }
+    .top-bar-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .top-bar-nav a {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #444;
+      transition: color .3s;
+      white-space: nowrap;
+    }
+    .top-bar-nav a:hover { color: #b22222; }
+    .top-bar-nav .account-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #b22222;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      padding: 16px 0;
+      font-size: 13px;
+      color: #666;
+    }
+    .breadcrumb a { color: #666; transition: color .3s; }
+    .breadcrumb a:hover { color: #b22222; }
+    .breadcrumb span { margin: 0 8px; color: #999; }
+
+    /* ===== HERO IMAGE ===== */
+    .hero-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      margin-bottom: 60px;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section { padding: 0 0 70px; }
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #2c2c2c;
+      margin-bottom: 32px;
+    }
+
+    /* ===== WHAT IS BLITZ ===== */
+    .blitz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .blitz-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .blitz-icon {
+      width: 56px;
+      height: 56px;
+      background: #b22222;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 24px;
+    }
+    .blitz-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* ===== PHILOSOPHY ===== */
+    .philosophy-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .philosophy-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #d4c9b8;
+    }
+    .philosophy-text p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    /* ===== ADVANTAGES ===== */
+    .advantages-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .advantages-text p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .advantages-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #d4c9b8;
+    }
+
+    /* ===== PRODUCTION — ЧЕРЕДОВАНИЕ ===== */
+    .production-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    /* По умолчанию: картинка слева (column 1), текст справа (column 2) */
+    .production-block .prod-img-wrap {
+      grid-column: 1;
+    }
+    .production-block .prod-text-wrap {
+      grid-column: 2;
+    }
+
+    /* Реверс: картинка справа, текст слева */
+    .production-block.reverse .prod-img-wrap {
+      grid-column: 2;
+    }
+    .production-block.reverse .prod-text-wrap {
+      grid-column: 1;
+    }
+
+    .production-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #d4c9b8;
+    }
+    .production-text p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .production-subtitle {
+      font-size: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    /* ===== NEWS ===== */
+    .news-scroll {
+      display: flex;
+      gap: 16px;
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .news-card {
+      min-width: 340px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .news-card-img {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+    }
+    .news-card-img.green { background: #c5d8a8; }
+    .news-card-img.photo { background: #d4c9b8; }
+    .news-card-body { padding: 20px; }
+    .news-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .news-tag {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      color: #666;
+      font-weight: 500;
+    }
+    .news-card-date {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .news-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      line-height: 1.4;
+    }
+    .btn-all-news {
+      display: block;
+      width: 240px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      background: #2c2c2c;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      transition: background .3s;
+    }
+    .btn-all-news:hover { background: #444; }
+
+    /* ===== WHOLESALE ===== */
+    .wholesale-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .wholesale-title {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #2c2c2c;
+    }
+    .wholesale-catalog {
+      font-size: 28px;
+      font-weight: 800;
+      color: #c5d8a8;
+      text-transform: uppercase;
+    }
+    .wholesale-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .wholesale-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #d4c9b8;
+    }
+    .wholesale-text p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .btn-more {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #2c2c2c;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      transition: background .3s;
+      gap: 8px;
+    }
+    .btn-more:hover { background: #444; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: #c5d8a8;
+      padding: 50px 0;
+    }
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cta-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2c2c2c;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .cta-text span {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: none;
+      margin-top: 4px;
+    }
+    .btn-question {
+      background: #2c2c2c;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      transition: background .3s;
+    }
+    .btn-question:hover { background: #444; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 40px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+    .footer-col h3 {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+      transition: color .3s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-requisites {
+      font-size: 11px;
+      color: #666;
+      line-height: 1.8;
+    }
+    .footer-requisites strong { color: #888; }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copyright {
+      font-size: 11px;
+      color: #666;
+    }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-socials a {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 16px;
+      transition: color .3s;
+    }
+    .footer-socials a:hover { color: #fff; }
+    .footer-logo-bottom {
+      font-size: 24px;
+      font-weight: 900;
+      color: #b22222;
+      margin-bottom: 8px;
+    }
+    .footer-phone {
+      font-size: 16px;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .top-bar-nav { display: none; }
+      .blitz-grid,
+      .philosophy-inner,
+      .advantages-inner,
+      .production-block,
+      .wholesale-inner {
+        grid-template-columns: 1fr;
+      }
+      /* На мобильных картинка всегда сверху */
+      .production-block .prod-img-wrap,
+      .production-block.reverse .prod-img-wrap {
+        grid-column: 1;
+      }
+      .production-block .prod-text-wrap,
+      .production-block.reverse .prod-text-wrap {
+        grid-column: 1;
+      }
+      .news-card { min-width: 280px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-inner { flex-direction: column; text-align: center; gap: 20px; }
+      .wholesale-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== TOP BAR ========== -->
+<header class="top-bar">
+  <div class="container">
+    <a href="#" class="top-bar-logo">Blitz</a>
+    <nav class="top-bar-nav">
+      <a href="#">Каталог ▾</a>
+      <a href="#">Ветеринарная линейка</a>
+      <a href="#">Где купить</a>
+      <a href="#">Сотрудничество ▾</a>
+      <a href="#">О бренде</a>
+      <a href="#">Контакты</a>
+      <a href="#">Важно знать ▾</a>
+      <a href="#" class="account-link">👤 Личный кабинет</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== BREADCRUMB ========== -->
+<div class="container">
+  <div class="breadcrumb">
+    <a href="#">Главная</a>
+    <span>›</span>
+    <span>О бренде</span>
+  </div>
+</div>
+
+<!-- ========== HERO IMAGE ========== -->
+<img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200&h=400&fit=crop" alt="Dog and cat" class="hero-image">
+
+<!-- ========== WHAT IS BLITZ ========== -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Что такое Blitz?</h2>
+    <div class="blitz-grid">
+      <div class="blitz-card">
+        <div class="blitz-icon">🏠</div>
+        <p class="blitz-text">BLITZ — это сухие и влажные корма для собак и кошек, выдающееся предложение на российском рынке.</p>
+      </div>
+      <div class="blitz-card">
+        <div class="blitz-icon">⭐</div>
+        <p class="blitz-text">BLITZ — это продукт отечественного производства, соответствующий по своему качеству зарубежным кормам суперпремиум-класса.</p>
+      </div>
+      <div class="blitz-card">
+        <div class="blitz-icon">🐕</div>
+        <p class="blitz-text">BLITZ — это полноценный рацион, удовлетворяющий все потребности животных в здоровом питании.</p>
+      </div>
+      <div class="blitz-card">
+        <div class="blitz-icon">🦠</div>
+        <p class="blitz-text">BLITZ — это первый российский корм, обогащённый живыми бактериями-пробиотиками.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHILOSOPHY ========== -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Философия бренда</h2>
+    <div class="philosophy-inner">
+      <div class="philosophy-img"></div>
+      <div class="philosophy-text">
+        <p>Как принято считать, акционеры крупнейших компаний представляют собой не что иное, как квинтэссенцию победы маркетинга над разумом и должны быть указаны как претенденты на роль ключевых.</p>
+        <p>Как принято считать, акционеры крупнейших компаний представляют собой не что иное, как квинтэссенцию победы маркетинга над разумом и должны быть указаны как претенденты на роль ключевых.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ADVANTAGES ========== -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Наши преимущества</h2>
+    <div class="advantages-inner">
+      <div class="advantages-text">
+        <p>Как принято считать, акционеры крупнейших компаний представляют собой не что иное, как квинтэссенцию победы маркетинга над разумом и должны быть указаны как претенденты на роль ключевых.</p>
+        <p>Как принято считать, акционеры крупнейших компаний представляют собой не что иное, как квинтэссенцию победы маркетинга над разумом и должны быть указаны как претенденты на роль ключевых.</p>
+      </div>
+      <div class="advantages-img"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCTION ========== -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Производство</h2>
+
+    <!-- Блок 1: картинка слева, текст справа -->
+    <div class="production-block">
+      <div class="prod-img-wrap">
+        <div class="production-img"></div>
+      </div>
+      <div class="prod-text-wrap">
+        <div class="production-text">
+          <p>Идея выпуска отечественных кормов для собак и кошек сегмента суперпремиум зародилась у нас неслучайно, ей предшествовало изучение современных технологий производства и тщательный мониторинг рынка. В 2013 году, после консультаций со специалистами и разработки рецептур, мы подошли к созданию собственного продукта, который смог конкурировать с зарубежными марками кормов по качеству состава и при этом выигрывал в стоимости. Добиться этого нам помогла грамотная логистика, отказ от посреднических услуг и полный контроль за процессом выпуска кормов на всех этапах — от выбора поставщиков и закупки сырья до транспортировки готового товара с производственных площадок на склады Blitz.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Блок 2: текст слева, картинка справа (reverse) -->
+    <div class="production-block reverse">
+      <div class="prod-text-wrap">
+        <div class="production-text">
+          <p>Линейки сухих кормов Blitz Sensitive и Blitz Classic мы изготавливаем на заводе Provimi Petfood Rus, который входит в международный холдинг Cargill. Один из немногих в России, он оснащён компьютеризированным оборудованием Wenger и Van Aarsen, которое обеспечивает стабильность качества выпускаемых продуктов. Завод расположен в Клину и лидирует на рынке более 16 лет, имея положительную репутацию.</p>
+        </div>
+      </div>
+      <div class="prod-img-wrap">
+        <div class="production-img"></div>
+      </div>
+    </div>
+
+    <h3 class="production-subtitle">Современное производство обеспечивает высокое качество кормов и привлекательную цену</h3>
+
+    <!-- Блок 3: картинка слева, текст справа -->
+    <div class="production-block">
+      <div class="prod-img-wrap">
+        <div class="production-img"></div>
+      </div>
+      <div class="prod-text-wrap">
+        <div class="production-text">
+          <p>Производство полнорационных консервированных кормов Blitz стало следующим шагом в развитии компании, мы к нему тщательно готовились и в 2019 году смогли порадовать наших потребителей собственными влажными линейками — Blitz Classic, Blitz Sensitive и Blitz Holistic. Они производятся в Дмитрове на ультрасовременном заводе «ПетКорм» (запущен в 2018 г.), чьи производственные мощности занимают более 10 тысяч квадратных метров и включают итальянское, датское и немецкое оборудование. В отладке процесса производства принимали участие как отечественные, так и зарубежные специалисты.</p>
+          <p>Мы гордимся составом наших кормов, современными технологиями их производства и высокой ответственностью наших партнёров! Корма Blitz — это взвешенный выбор, основанный на доверии!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWS ========== -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Наши новости</h2>
+    <div class="news-scroll">
+      <div class="news-card">
+        <div class="news-card-img green"></div>
+        <div class="news-card-body">
+          <div class="news-tags">
+            <span class="news-tag">Воспитание и дрессировка</span>
+            <span class="news-tag">Питание</span>
+            <span class="news-tag">Здоровье</span>
+            <span class="news-tag">Содержание животных</span>
+          </div>
+          <div class="news-card-date">05 дек 2024</div>
+          <div class="news-card-title">Очень длинное название периодического материала из нескольких строк</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img photo">🐱</div>
+        <div class="news-card-body">
+          <div class="news-tags">
+            <span class="news-tag">Воспитание и дрессировка</span>
+            <span class="news-tag">Питание</span>
+            <span class="news-tag">Здоровье</span>
+            <span class="news-tag">Содержание животных</span>
+          </div>
+          <div class="news-card-date">05 дек 2024</div>
+          <div class="news-card-title">Очень длинное название периодического материала из нескольких строк</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img photo">🐱</div>
+        <div class="news-card-body">
+          <div class="news-tags">
+            <span class="news-tag">Воспитание и дрессировка</span>
+            <span class="news-tag">Питание</span>
+            <span class="news-tag">Здоровье</span>
+            <span class="news-tag">Содержание животных</span>
+          </div>
+          <div class="news-card-date">05 дек 2024</div>
+          <div class="news-card-title">Очень длинное название периодического материала из нескольких строк</div>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="btn-all-news">Все новости</a>
+  </div>
+</section>
+
+<!-- ========== WHOLESALE ========== -->
+<section class="section">
+  <div class="container">
+    <div class="wholesale-header">
+      <h2 class="wholesale-title">Оптовым покупателям</h2>
+      <span class="wholesale-catalog">КАТАЛОГ</span>
+    </div>
+    <div class="wholesale-inner">
+      <div class="wholesale-img"></div>
+      <div class="wholesale-text">
+        <p>Как принято считать, акционеры крупнейших компаний представляют собой не что иное, как квинтэссенцию победы маркетинга над разумом и должны быть указаны как претенденты на роль ключевых.</p>
+        <p>Как принято считать, акционеры крупнейших компаний представляют собой не что иное, как квинтэссенцию победы маркетинга над разумом и должны быть указаны как претенденты на роль ключевых.</p>
+        <a href="#" class="btn-more">Подробнее ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        Появились вопросы?<br>
+        <span>Свяжитесь с нами</span>
+      </div>
+      <a href="#" class="btn-question">Задать вопрос</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-requisites">
+          <strong>Реквизиты</strong><br>
+          Общество с ограниченной ответственностью «Компания АКАНА»<br>
+          141031, Московская область, г. Мытищи, Остаховское шоссе,<br>
+          вл. 5, стр. 3, каб. 501<br>
+          ИНН 7716579518 ОГРН 1117746227200
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Каталог</h3>
+        <a href="#">Питомникам</a>
+        <a href="#">Контакты</a>
+        <a href="#">Документация</a>
+      </div>
+      <div class="footer-col">
+        <h3>Где купить</h3>
+        <a href="#">О бренде</a>
+        <a href="#">Важно знать</a>
+        <a href="#">Ветеринарная линейка</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-phone">8-499-213-8646</div>
+        <div style="font-size:12px; margin-bottom:12px; color:#888;">Мы в соцсетях:</div>
+        <div class="footer-socials">
+          <a href="#">VK</a>
+          <a href="#">TG</a>
+        </div>
+        <div class="footer-logo-bottom" style="margin-top:16px;">Blitz</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">2024© Все права защищены</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
